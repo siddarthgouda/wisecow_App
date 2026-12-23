@@ -31,7 +31,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Deploy
         run: |
-          IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA
+          REPO=$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')
+          IMAGE=ghcr.io/$REPO:$GITHUB_SHA
           sed -i '' "s|WISECOW_IMAGE|$IMAGE|" k8s/deployment.yaml
           kubectl apply -f k8s/
           kubectl rollout status deployment/wisecow --timeout=120s
